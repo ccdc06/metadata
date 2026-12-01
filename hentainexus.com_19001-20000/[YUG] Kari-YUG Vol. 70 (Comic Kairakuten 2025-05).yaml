@@ -33,4 +33,8 @@ ThumbnailIndex: 0
 ThumbnailName: 001.png
 Files:
 - 001.png
+Filesize: 2380983
+Hashes:
+  LANraragi: c9c516c020fee4f8804926ffbe1624e01d7deeaa
+  SHA256: 3231a91aeb9db3d9694dca79703b9610d2861c896caadf42231c44c7b49fc44a
 ...
