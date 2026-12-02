@@ -6,13 +6,21 @@ On the last Friday of every month. Maybe.
 
 - Create an unofficial set of torrent files with all galleries uploaded to Schale and HentaiNexus
 - Exclude duplicates between these sources
-- Split them into directories (collections) with up to 1000 files
+- Split them into directories (collections) with up to 1000 files, with two exceptions:
+  - HentaiNexus galleries with ids up to 17000 are all in a single `hentainexus.com_1-17000` collection
+  - Schale galleries with ids from 23001 onwards all go into a single `schale.network_23001-99000` collection
 
 # Do I need to download everything again to keep up with your release format?
 
 If you did not change any folder names or edit the cbz files, you should be able to remove an older release from your torrent client (make sure you do it without deleting the existing files) and download a new version over it.
 
 Your torrent client probably is smart enough to download only the missing and changed files while skipping those already downloaded, but it probably won't remove files that were replaced with a newer version. There is more information on how to deal wth that [here](#are-my-collections-complete-what-files-were-added-and-removed-on-the-last-update).
+
+# What happened to koharu.to_23001-24000, schale.network_24001-25000 and schale.network_25001-26000?
+
+They were merged into a single collection, `schale.network_23001-99000`, which will hold every Schale gallery with id 23001 or higher. The file names did not change, only the folder.
+
+If you already have those folders, move their cbz files into a folder named `schale.network_23001-99000` before adding the new torrent, so your client can reuse them instead of downloading everything again. After that, you can delete the old folders.
 
 # Why some collections have less than 1000 files?
 

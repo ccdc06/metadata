@@ -289,6 +289,10 @@ class Spec {
 		if ($this->DownloadSource === 'Schale') {
 			$id = $this->DownloadSourceIdNumeric();
 
+			if ($id > 23000) {
+				return "schale.network_23001-99000";
+			}
+
 			$r = intval(floor($id / 1000) * 1000);
 
 			if ($id === $r) {
@@ -301,10 +305,7 @@ class Spec {
 			if ($id <= 14000) {
 				return "anchira.to_{$from}-{$to}";
 			}
-			if ($id <= 24000) {
-				return "koharu.to_{$from}-{$to}";
-			}
-			return "schale.network_{$from}-{$to}";
+			return "koharu.to_{$from}-{$to}";
 		}
 
 		if ($this->DownloadSource == 'HentaiNexus') {
