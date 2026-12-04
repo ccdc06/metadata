@@ -620,6 +620,20 @@ class Spec {
 				}
 			}
 
+			if ($source === 'DLsite') {
+				if (!preg_match('~^(?:www\.)?dlsite\.com$~', $pu['host'])) {
+					die("host != www.dlsite.com: {$url}");
+				}
+
+				// https://www.dlsite.com/{floor}/work/=/product_id/{ID}.html
+				if (!preg_match('~^/([a-z]+?)(?:-touch)?/(?:work|announce)/=/product_id/([A-Z]{2}\d+)(?:\.html)?(?:/|$)~', $pu['path'], $m)) {
+					die("invalid DLsite url: {$url}");
+				}
+
+				$url = "https://www.dlsite.com/{$m[1]}/work/=/product_id/{$m[2]}.html";
+				continue;
+			}
+
 			if (!empty($pu['query'])) {
 				$url = str_replace("?{$pu['query']}", "", $url);
 			}

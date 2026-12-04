@@ -8,8 +8,8 @@ Pull requests and correction suggestions are welcome. If you don't want to expos
 # Status
 |Status|Count|
 |-|-|
-|[Total](indexes/list.csv)|18547|
-|OK|18529|
+|[Total](indexes/list.csv)|18560|
+|OK|18542|
 |[Errors](indexes/errors.csv)|18|
 
 # [Errors](indexes/errors.csv)
@@ -23,16 +23,16 @@ Pull requests and correction suggestions are welcome. If you don't want to expos
 |-|-|
 |Schale|13963|
 |J18FreeReader|67|
-|HentaiNexus|4517|
+|HentaiNexus|4530|
 
 # [Download URLs](indexes/urlSource.csv)
 |Source|Count|
 |-|-|
-|Fakku|17507|
+|Fakku|17515|
 |ProjectHentai|43|
-|Irodori|2458|
+|Irodori|2460|
 |J18|202|
-|DLsite|5|
+|DLsite|8|
 <!-- [/Status] -->
 
 ![#ccdc06](https://placehold.co/15x15/ccdc06/ccdc06.png)

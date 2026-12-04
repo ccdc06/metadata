@@ -436,6 +436,14 @@ function routeWebIndex() {
 				$select.val('J18');
 			}
 
+			if ($current.val().indexOf('dlsite.com') !== -1) {
+				var m = $current.val().match(/dlsite\.com\/([a-z]+?)(?:-touch)?\/(?:work|announce)\/=\/product_id\/([A-Z]{2}\d+)/);
+				if (m) {
+					$current.val('https://www.dlsite.com/' + m[1] + '/work/=/product_id/' + m[2] + '.html');
+				}
+				$select.val('DLsite');
+			}
+
 			if ($current.val().indexOf('projecthentai.com') !== -1) {
 				$select.val('ProjectHentai');
 			}
