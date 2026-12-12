@@ -8,8 +8,8 @@ Pull requests and correction suggestions are welcome. If you don't want to expos
 # Status
 |Status|Count|
 |-|-|
-|[Total](indexes/list.csv)|18588|
-|OK|18569|
+|[Total](indexes/list.csv)|18593|
+|OK|18574|
 |[Errors](indexes/errors.csv)|19|
 
 # [Errors](indexes/errors.csv)
@@ -23,14 +23,14 @@ Pull requests and correction suggestions are welcome. If you don't want to expos
 |-|-|
 |Schale|13963|
 |J18FreeReader|67|
-|HentaiNexus|4558|
+|HentaiNexus|4563|
 
 # [Download URLs](indexes/urlSource.csv)
 |Source|Count|
 |-|-|
-|Fakku|17536|
+|Fakku|17539|
 |ProjectHentai|43|
-|Irodori|2468|
+|Irodori|2470|
 |J18|202|
 |DLsite|9|
 <!-- [/Status] -->

@@ -888,12 +888,41 @@ function fullParseMid(string $mid) : array {
 	return [$source, $id, $nid];
 }
 
+function readCsv(string $fn) : \Generator {
+	$h = fopen($fn, 'r');
+	if ($h === false) {
+		throw new \Exception("Could not open {$fn}");
+	}
+	try {
+		while (($row = fgetcsv($h, null, ',', '"', '\\')) !== false) {
+			yield $row;
+		}
+	} finally {
+		fclose($h);
+	}
+}
+
+/**
+ * @return resource
+ */
+function openCsvWriter(string $fn, string $mode = 'w') {
+	$h = fopen($fn, $mode);
+	if ($h === false) {
+		throw new \Exception("Could not open {$fn}");
+	}
+	return $h;
+}
+
+/**
+ * @param resource $h
+ */
+function writeCsv($h, array $row) : void {
+	fputcsv($h, $row, ',', '"', '\\');
+}
+
 function listCollections() {
-	$file = new \SplFileObject(__DIR__ . '/indexes/collections.csv');
-	$file->setCsvControl(',', '"', '\\');
-	$file->setFlags(\SplFileObject::READ_CSV);
 	$ret = [];
-	foreach ($file as $val) {
+	foreach (readCsv(__DIR__ . '/indexes/collections.csv') as $val) {
 		if (!empty($val[0])) {
 			$ret[] = $val[0];
 		}

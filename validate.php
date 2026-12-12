@@ -7,38 +7,30 @@ $opt = getopt('u', ['update']);
 $updateStatus = isset($opt['update']) || isset($opt['u']);
 
 if ($updateStatus) {
-	$listIndex = new \SplFileObject( __DIR__ . '/indexes/list.csv', 'w');
-	$listIndex->setCsvControl(',', '"', '\\');
-	$listIndex->fputcsv(['file', 'gallery']);
+	$listIndex = openCsvWriter(__DIR__ . '/indexes/list.csv');
+	writeCsv($listIndex, ['file', 'gallery']);
 
-	$byErrorIndex = new \SplFileObject( __DIR__ . '/indexes/errors.csv', 'w');
-	$byErrorIndex->setCsvControl(',', '"', '\\');
-	$byErrorIndex->fputcsv(['error', 'file']);
+	$byErrorIndex = openCsvWriter(__DIR__ . '/indexes/errors.csv');
+	writeCsv($byErrorIndex, ['error', 'file']);
 
-	$byDownloadSourceIndex = new \SplFileObject( __DIR__ . '/indexes/downloadSource.csv', 'w');
-	$byDownloadSourceIndex->setCsvControl(',', '"', '\\');
-	$byDownloadSourceIndex->fputcsv(['source', 'id', 'file']);
+	$byDownloadSourceIndex = openCsvWriter(__DIR__ . '/indexes/downloadSource.csv');
+	writeCsv($byDownloadSourceIndex, ['source', 'id', 'file']);
 
-	$byUrlSourceIndex = new \SplFileObject( __DIR__ . '/indexes/urlSource.csv', 'w');
-	$byUrlSourceIndex->setCsvControl(',', '"', '\\');
-	$byUrlSourceIndex->fputcsv(['source', 'url', 'file']);
+	$byUrlSourceIndex = openCsvWriter(__DIR__ . '/indexes/urlSource.csv');
+	writeCsv($byUrlSourceIndex, ['source', 'url', 'file']);
 
-	$byTitleIndex = new \SplFileObject( __DIR__ . '/indexes/title.csv', 'w');
-	$byTitleIndex->setCsvControl(',', '"', '\\');
-	$byTitleIndex->fputcsv(['title', 'file']);
+	$byTitleIndex = openCsvWriter(__DIR__ . '/indexes/title.csv');
+	writeCsv($byTitleIndex, ['title', 'file']);
 
-	$bySeriesIndex = new \SplFileObject( __DIR__ . '/indexes/series.csv', 'w');
-	$bySeriesIndex->setCsvControl(',', '"', '\\');
-	$bySeriesIndex->fputcsv(['title', 'file']);
+	$bySeriesIndex = openCsvWriter(__DIR__ . '/indexes/series.csv');
+	writeCsv($bySeriesIndex, ['title', 'file']);
 
-	$byTagIndex = new \SplFileObject( __DIR__ . '/indexes/tags.csv', 'w');
-	$byTagIndex->setCsvControl(',', '"', '\\');
-	$byTagIndex->fputcsv(['tag', 'count']);
+	$byTagIndex = openCsvWriter(__DIR__ . '/indexes/tags.csv');
+	writeCsv($byTagIndex, ['tag', 'count']);
 	$byTagArray = [];
 
-	$notesIndex = new \SplFileObject( __DIR__ . '/indexes/notes.csv', 'w');
-	$notesIndex->setCsvControl(',', '"', '\\');
-	$notesIndex->fputcsv(['notes', 'file']);
+	$notesIndex = openCsvWriter(__DIR__ . '/indexes/notes.csv');
+	writeCsv($notesIndex, ['notes', 'file']);
 	$notesArray = [];
 }
 
@@ -56,26 +48,26 @@ foreach ($files as $yamlFn) {
 		$baseNameCbz = $spec->getBaseNameCbz();
 		$downloadSource = $spec->DownloadSource;
 		$downloadSourceId = $spec->DownloadSourceId();
-		$listIndex->fputcsv([$baseName, $baseNameCbz]);
-		$byDownloadSourceIndex->fputcsv([$downloadSource, $downloadSourceId, $baseName]);
+		writeCsv($listIndex, [$baseName, $baseNameCbz]);
+		writeCsv($byDownloadSourceIndex, [$downloadSource, $downloadSourceId, $baseName]);
 
 		if (!empty($spec->URL)) {
 			foreach ($spec->URL as $source => $url) {
-				$byUrlSourceIndex->fputcsv([$source, $url, $baseName]);
+				writeCsv($byUrlSourceIndex, [$source, $url, $baseName]);
 			}
 		}
 
 		if (!empty($spec->Series)) {
 			foreach ($spec->Series as $series) {
-				$bySeriesIndex->fputcsv([$series, $baseName]);
+				writeCsv($bySeriesIndex, [$series, $baseName]);
 			}
 		}
 
 		if (!empty($spec->Notes)) {
-			$notesIndex->fputcsv([$spec->Notes, $baseName]);
+			writeCsv($notesIndex, [$spec->Notes, $baseName]);
 		}
 
-		$byTitleIndex->fputcsv([$title, $baseName]);
+		writeCsv($byTitleIndex, [$title, $baseName]);
 
 		if (!empty($spec->Tags)) {
 			foreach ($spec->Tags as $tag) {
@@ -101,7 +93,7 @@ foreach ($files as $yamlFn) {
 		echo $errors->tsv($baseName);
 		if ($updateStatus) {
 			foreach ($errors->errors as $error) {
-				$byErrorIndex->fputcsv([$error->error, $baseName]);
+				writeCsv($byErrorIndex, [$error->error, $baseName]);
 			}
 		}
 	}
@@ -110,7 +102,7 @@ foreach ($files as $yamlFn) {
 if ($updateStatus) {
 	uksort($byTagArray, 'strnatcasecmp');
 	foreach ($byTagArray as $tag => $count) {
-		$byTagIndex->fputcsv([$tag, strval($count)]);
+		writeCsv($byTagIndex, [$tag, strval($count)]);
 	}
 
 	$status->updateStatusFile();
