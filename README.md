@@ -9,16 +9,14 @@ Pull requests and correction suggestions are welcome. If you don't want to expos
 |Status|Count|
 |-|-|
 |[Total](indexes/list.csv)|18647|
-|OK|18624|
-|[Errors](indexes/errors.csv)|23|
+|OK|18628|
+|[Errors](indexes/errors.csv)|19|
 
 # [Errors](indexes/errors.csv)
 |Error|Count|
 |-|-|
 |Empty URL field|9|
 |Empty Artist field|10|
-|Empty Files field|4|
-|Empty list of files|4|
 
 # [Download sources](indexes/downloadSource.csv)
 |Source|Count|
