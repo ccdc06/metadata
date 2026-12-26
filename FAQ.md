@@ -6,13 +6,17 @@ On the last Friday of every month. Maybe.
 
 - Create an unofficial set of torrent files with all galleries uploaded to Schale and HentaiNexus
 - Exclude duplicates between these sources
-- Split them into directories (collections) with up to 1000 files
+- Split them into directories (collections) with up to 1000 files, with two exceptions:
+  - HentaiNexus galleries with ids up to 17000 are all in a single `hentainexus.com_1-17000` collection
+  - Schale galleries with ids from 23001 onwards all go into a single `schale.network_23001-99000` collection
+
+Schale galleries are no longer being downloaded, now that Schale publishes its own torrent batches on its site.
 
 # Do I need to download everything again to keep up with your release format?
 
 If you did not change any folder names or edit the cbz files, you should be able to remove an older release from your torrent client (make sure you do it without deleting the existing files) and download a new version over it.
 
-Your torrent client probably is smart enough to download only the missing and changed files while skipping those already downloaded, but it probably won't remove files that were replaced with a newer version. There is more information on how to deal wth that [here](#are-my-collections-complete-what-files-were-added-and-removed-on-the-last-update).
+Your torrent client probably is smart enough to download only the missing and changed files while skipping those already downloaded, but it probably won't remove files that were replaced with a newer version. There is more information on how to deal with that [here](#are-my-collections-complete-what-files-were-added-and-removed-on-the-last-update).
 
 # Why some collections have less than 1000 files?
 
@@ -32,23 +36,21 @@ This is also used to version control the latest batches which size is supposed t
 
 # Can you add \<whatever\> to your release?
 
-I do not manage individual galleries. If you want to see something in my releases, upload it directly to Schale or HentaiNexus. When it gets published to at least one of them, it will be included in the next release.
+I do not manage individual galleries. If you want to see something in my releases, upload it directly to HentaiNexus. When it gets published there, it will be included in the next release.
 
 # Are my collections complete? What files were added and removed on the last update?
 
-I don't have a list of what files were replaced, added or removed but there is a [repo with a csv file](https://raw.githubusercontent.com/ccdc06/metadata/master/indexes/list.csv) that lists all the files in the latest releases.
+I don't have a list of what files were replaced, added or removed but there is a [repo with a csv file](https://raw.githubusercontent.com/ccdc06/metadata/master/indexes/list.csv) that lists all the files in the latest releases. Its git history will show what changed with each release and the latest version will tell you what is the current state of the ppublished torrents.
 
 You can write some code yourself to parse it and find out what's missing and delete what was replaced.
 
-You can also use [this tool](https://github.com/ccdc06/tidy) that does exatctly that (Windows users will most likely want to download and run the `ccdc06-tidy-windows-amd64.exe` binary from the [latest release](https://github.com/ccdc06/tidy/releases/latest))
+You can also use [this tool](https://github.com/ccdc06/tidy) that does exactly that (Windows users will most likely want to download and run the `ccdc06-tidy-windows-amd64.exe` binary from the [latest release](https://github.com/ccdc06/tidy/releases/latest)). If you are too cautious to download binaries (as you should be), ask your favorite AI tool to scan the code and compile it yourself.
 
 # Where are the Schale/Anchira batches between id 15000 and 22000?
 
-Schale once uploaded a big batch of almost 9k files from [https://panda.chaika.moe](panda.chaika.moe). This batch is located between ids 14263 and 23248. Since this batch includes censored, non-english and poorly/machine translated galleries, this whole batch was skipped.
+Schale once uploaded a big batch of almost 9k files from [panda.chaika.moe](https://panda.chaika.moe). This batch is located between ids 14263 and 23248. Since this batch includes censored, non-english and poorly/machine translated galleries, this whole batch was skipped.
 
-If there is something worth keeping in this range, I can include it manually on request (as long as it is oficially uncensored and has good quality english translation).
-
-Occasionally more files from Chaika are uploaded in smaller batches and I'm filtering them manually to exclude anything including these tags:
+Later files from Chaika were uploaded in smaller batches and I filtered them manually to exclude anything including these tags:
 
 ```
 japanese
@@ -62,7 +64,7 @@ rough grammar
 
 # Why are all your uploads anonymous?
 
-Since nyaa doesn't allow new user registrations, I'm using a borrowed acocunt to upload my releases. The account owner asked me to always upload anonymously. This is also why I can't respond to comments there.
+Since nyaa doesn't allow new user registrations, I'm using a borrowed account to upload my releases. The account owner asked me to always upload anonymously. This is also why I can't respond to comments there.
 
 # I have a question, suggestion or complaint
 

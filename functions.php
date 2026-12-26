@@ -289,6 +289,10 @@ class Spec {
 		if ($this->DownloadSource === 'Schale') {
 			$id = $this->DownloadSourceIdNumeric();
 
+			if ($id > 23000) {
+				return "schale.network_23001-99000";
+			}
+
 			$r = intval(floor($id / 1000) * 1000);
 
 			if ($id === $r) {
@@ -301,10 +305,7 @@ class Spec {
 			if ($id <= 14000) {
 				return "anchira.to_{$from}-{$to}";
 			}
-			if ($id <= 24000) {
-				return "koharu.to_{$from}-{$to}";
-			}
-			return "schale.network_{$from}-{$to}";
+			return "koharu.to_{$from}-{$to}";
 		}
 
 		if ($this->DownloadSource == 'HentaiNexus') {
@@ -619,6 +620,20 @@ class Spec {
 				}
 			}
 
+			if ($source === 'DLsite') {
+				if (!preg_match('~^(?:www\.)?dlsite\.com$~', $pu['host'])) {
+					die("host != www.dlsite.com: {$url}");
+				}
+
+				// https://www.dlsite.com/{floor}/work/=/product_id/{ID}.html
+				if (!preg_match('~^/([a-z]+?)(?:-touch)?/(?:work|announce)/=/product_id/([A-Z]{2}\d+)(?:\.html)?(?:/|$)~', $pu['path'], $m)) {
+					die("invalid DLsite url: {$url}");
+				}
+
+				$url = "https://www.dlsite.com/{$m[1]}/work/=/product_id/{$m[2]}.html";
+				continue;
+			}
+
 			if (!empty($pu['query'])) {
 				$url = str_replace("?{$pu['query']}", "", $url);
 			}
@@ -873,12 +888,41 @@ function fullParseMid(string $mid) : array {
 	return [$source, $id, $nid];
 }
 
+function readCsv(string $fn) : \Generator {
+	$h = fopen($fn, 'r');
+	if ($h === false) {
+		throw new \Exception("Could not open {$fn}");
+	}
+	try {
+		while (($row = fgetcsv($h, null, ',', '"', '\\')) !== false) {
+			yield $row;
+		}
+	} finally {
+		fclose($h);
+	}
+}
+
+/**
+ * @return resource
+ */
+function openCsvWriter(string $fn, string $mode = 'w') {
+	$h = fopen($fn, $mode);
+	if ($h === false) {
+		throw new \Exception("Could not open {$fn}");
+	}
+	return $h;
+}
+
+/**
+ * @param resource $h
+ */
+function writeCsv($h, array $row) : void {
+	fputcsv($h, $row, ',', '"', '\\');
+}
+
 function listCollections() {
-	$file = new \SplFileObject(__DIR__ . '/indexes/collections.csv');
-	$file->setCsvControl(',', '"', '\\');
-	$file->setFlags(\SplFileObject::READ_CSV);
 	$ret = [];
-	foreach ($file as $val) {
+	foreach (readCsv(__DIR__ . '/indexes/collections.csv') as $val) {
 		if (!empty($val[0])) {
 			$ret[] = $val[0];
 		}

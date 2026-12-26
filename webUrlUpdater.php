@@ -47,9 +47,42 @@ function routeWebFakkuProxy() {
 	curl_close($ch);
 }
 
+/**
+ * Índices da Fakku e da Irodori: do catalog.db do ccdc06 (temp/catalogDb.php diz onde ele está)
+ * ou, sem ele, dos temp/fakkusm.php e temp/irosmindex.php do processo antigo.
+ * Formato: [fakku, irodori], cada um url => ['artist', 'title', 'source'].
+ */
+function officialIndexes() : array {
+	$dbFn = is_file(__DIR__ . '/temp/catalogDb.php') ? require __DIR__ . '/temp/catalogDb.php' : null;
+	if (is_string($dbFn) && !preg_match('~^(/|[A-Za-z]:)~', $dbFn)) {
+		$dbFn = __DIR__ . '/' . $dbFn;
+	}
+	if (!is_string($dbFn) || !is_file($dbFn) || !class_exists('PDO') || !in_array('sqlite', \PDO::getAvailableDrivers(), true)) {
+		$f = function (&$val) {
+			$val['source'] = null;
+		};
+		$fakku = require __DIR__ . '/temp/fakkusm.php';
+		$iro = require __DIR__ . '/temp/irosmindex.php';
+		array_walk($fakku, $f);
+		array_walk($iro, $f);
+		return [$fakku, $iro];
+	}
+
+	$db = new \PDO('sqlite:' . $dbFn, null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+	$ret = ['Fakku' => [], 'Irodori' => []];
+	// URL morta continua sugerida (serve de referência no YAML), marcada, e com a nova se houver.
+	foreach ($db->query('SELECT source, url, title, artist, removed, renamed_to FROM official_work ORDER BY removed, url', \PDO::FETCH_ASSOC) as $r) {
+		$ret[$r['source']][$r['url']] = [
+			'artist' => $r['artist'],
+			'title' => $r['title'],
+			'source' => $r['removed'] ? "{$r['source']} (removida" . ($r['renamed_to'] ? ", agora {$r['renamed_to']}" : '') . ')' : null,
+		];
+	}
+	return [$ret['Fakku'], $ret['Irodori']];
+}
+
 function routeSm() {
-	$fakkuindex = require __DIR__ . '/temp/fakkusm.php';
-	$iroindex = require __DIR__ . '/temp/irosmindex.php';
+	[$fakkuindex, $iroindex] = officialIndexes();
 	$djindex = require __DIR__ . '/temp/djsmindex.php';
 
 	$query = strval(isset($_GET['query']) ? $_GET['query'] : '');
@@ -70,7 +103,7 @@ function routeSm() {
 			$ret[] = [
 				'url' => $url,
 				'title' => "[{$fakkuindex[$url]['artist']}] {$fakkuindex[$url]['title']}",
-				'source' => 'Fakku',
+				'source' => $val['source'] ?? 'Fakku',
 				// 'query' => $query,
 			];
 		}
@@ -108,7 +141,7 @@ function routeSm() {
 				$percs[] = [
 					'url' => $url,
 					'title' => "[{$fakkuindex[$url]['artist']}] {$fakkuindex[$url]['title']}",
-					'source' => 'Fakku',
+					'source' => $val['source'] ?? 'Fakku',
 					'perc' => $perc,
 				];
 			}
@@ -434,6 +467,14 @@ function routeWebIndex() {
 
 			if ($current.val().indexOf('doujin.io') !== -1) {
 				$select.val('J18');
+			}
+
+			if ($current.val().indexOf('dlsite.com') !== -1) {
+				var m = $current.val().match(/dlsite\.com\/([a-z]+?)(?:-touch)?\/(?:work|announce)\/=\/product_id\/([A-Z]{2}\d+)/);
+				if (m) {
+					$current.val('https://www.dlsite.com/' + m[1] + '/work/=/product_id/' + m[2] + '.html');
+				}
+				$select.val('DLsite');
 			}
 
 			if ($current.val().indexOf('projecthentai.com') !== -1) {
